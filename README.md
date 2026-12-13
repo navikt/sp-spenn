@@ -1,6 +1,6 @@
 # Spenn
 
-![Bygg og deploy](https://github.com/navikt/helse-spenn/workflows/Bygg%20og%20deploy/badge.svg)
+[![Actions Status](https://github.com/navikt/sp-spenn/actions/workflows/main-sp-spenn.yml/badge.svg)](https://github.com/navikt/sp-spenn/actions)
 
 Sender utbetalinger fra Spleis til Oppdrag, simulerer utbetalinger og avstemmer det som er sendt mot Oppdrag.
 
@@ -8,12 +8,14 @@ Sender utbetalinger fra Spleis til Oppdrag, simulerer utbetalinger og avstemmer 
 
 | App | Modul | Hva den gjør |
 |---|---|---|
-| spenn | [spenn-selve](spenn-selve) | Svarer på behov om utbetaling og feriepengeutbetaling, og holder oversikt over oppdragene |
-| spenn-mq | [spenn-mq](spenn-mq) | Sender oppdragene til Oppdrag over MQ og tar imot kvitteringene |
-| spenn-avstemming | [spenn-avstemming](spenn-avstemming) | Avstemmer oppdragene mot Oppdrag én gang i døgnet |
-| spenn-simulering | [spenn-simulering](spenn-simulering) | Svarer på behov om simulering |
-| spenn-simulering-api | [spenn-simulering-api](spenn-simulering-api) | Kjører i FSS og simulerer utbetalinger mot Oppdrag for spenn-simulering |
-| spenn-opprydding-dev | [spenn-opprydding-dev](spenn-opprydding-dev) | Sletter oppdragene til testpersoner i dev |
+| spenn | [sp-spenn](sp-spenn) | Svarer på behov om utbetaling og feriepengeutbetaling, og holder oversikt over oppdragene |
+| spenn-mq | [mq](mq) | Sender oppdragene til Oppdrag over MQ og tar imot kvitteringene |
+| spenn-avstemming | [avstemming](avstemming) | Avstemmer oppdragene mot Oppdrag én gang i døgnet |
+| spenn-simulering | [simulering](simulering) | Svarer på behov om simulering |
+| spenn-simulering-api | [simulering-api](simulering-api) | Kjører i FSS og simulerer utbetalinger mot Oppdrag for spenn-simulering |
+| spenn-opprydding-dev | [opprydding-dev](opprydding-dev) | Sletter oppdragene til testpersoner i dev |
+
+Imagene heter `sp-spenn` og `sp-spenn-<modul>` etter repoet. Nais-applikasjonene heter av historiske grunner `spenn` og `spenn-<modul>`, og ikke `sp-spenn` og `sp-spenn-<modul>`.
 
 ## Integrasjoner
 

@@ -1,4 +1,4 @@
-name: main - spenn-simulering - Bygg, test og deploy
+name: main - avstemming - Bygg, test og deploy
 
 on:
   push:
@@ -15,20 +15,20 @@ on:
       - '!.github/workflows/standard-dependabot-auto-merge.yml'
       - '!.github/workflows/standard-dependency-submission.yml'
       # Ressursene som deployes av denne workflowen
-      - '.nais/spenn-simulering.yaml'
-      - '.nais/spenn-simulering.*.yaml'
+      - '.nais/spenn-avstemming.yaml'
+      - '.nais/spenn-avstemming.*.yaml'
       # Spesielt for denne tjenesten ellers
       - '!.github/workflows/standard-pr.yml'
-      - '!.github/workflows/main-spenn-avstemming.yml'
-      - '!.github/workflows/main-spenn-mq.yml'
-      - '!.github/workflows/main-spenn-opprydding-dev.yml'
-      - '!.github/workflows/main-spenn-selve.yml'
-      - '!.github/workflows/main-spenn-simulering-api.yml'
-      - '!spenn-avstemming/**'
-      - '!spenn-mq/**'
-      - '!spenn-opprydding-dev/**'
-      - '!spenn-selve/**'
-      - '!spenn-simulering-api/**'
+      - '!.github/workflows/main-mq.yml'
+      - '!.github/workflows/main-opprydding-dev.yml'
+      - '!.github/workflows/main-sp-spenn.yml'
+      - '!.github/workflows/main-simulering.yml'
+      - '!.github/workflows/main-simulering-api.yml'
+      - '!mq/**'
+      - '!opprydding-dev/**'
+      - '!sp-spenn/**'
+      - '!simulering/**'
+      - '!simulering-api/**'
   schedule:
     - cron: '0 4 * * 3'
       timezone: 'Europe/Oslo'
@@ -47,16 +47,16 @@ permissions:
 jobs:
   bygg-og-test:
     name: Bygg og test
-    uses: navikt/sykepenger-github-workflows/.github/workflows/bygg-og-test-med-gradle.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
+    uses: navikt/sp-github-workflows/.github/workflows/bygg-og-test-med-gradle.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
     permissions:
       contents: read
 
   bygg-image:
     name: Bygg image
     needs: bygg-og-test
-    uses: navikt/sykepenger-github-workflows/.github/workflows/bygg-modul-image-med-jib.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
+    uses: navikt/sp-github-workflows/.github/workflows/bygg-modul-image-med-jib.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
     with:
-      modul: spenn-simulering
+      modul: avstemming
     permissions:
       actions: read # for sarif upload on private repos
       contents: read
@@ -66,9 +66,9 @@ jobs:
   deploy-dev:
     name: Deploy til dev
     needs: bygg-image
-    uses: navikt/sykepenger-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
+    uses: navikt/sp-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
     with:
-      manifest: .nais/spenn-simulering.yaml
+      manifest: .nais/spenn-avstemming.yaml
       environment: dev-gcp
       image: ${{ needs.bygg-image.outputs.image_ref }}
     permissions:
@@ -78,9 +78,9 @@ jobs:
   deploy-prod:
     name: Deploy til prod
     needs: bygg-image
-    uses: navikt/sykepenger-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
+    uses: navikt/sp-github-workflows/.github/workflows/deploy-v2.yml@47784a8baa4d31b365ea698ed331078136b80818 # v1.0.16
     with:
-      manifest: .nais/spenn-simulering.yaml
+      manifest: .nais/spenn-avstemming.yaml
       environment: prod-gcp
       image: ${{ needs.bygg-image.outputs.image_ref }}
     permissions:

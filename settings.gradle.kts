@@ -1,11 +1,11 @@
-rootProject.name = "spenn"
+rootProject.name = "sp-spenn-parent"
 include(
-    "spenn-avstemming",
-    "spenn-mq",
-    "spenn-opprydding-dev",
-    "spenn-selve",
-    "spenn-simulering",
-    "spenn-simulering-api",
+    "avstemming",
+    "mq",
+    "opprydding-dev",
+    "simulering",
+    "simulering-api",
+    "sp-spenn",
 )
 
 // Sett opp repositories basert på om vi kjører i CI eller ikke

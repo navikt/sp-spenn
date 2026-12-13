@@ -1,10 +1,9 @@
 plugins {
-    id("no.nav.sykepenger.deployable")
+    id("no.nav.sykepenger.gradle-plugins.deployable")
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.spenn.oppdrag.ApplicationKt"
-    imageName = "helse-spenn-mq"
 }
 
 dependencies {

@@ -2,7 +2,7 @@
 flyway = "13.13.0"
 ibmMq = "10.0.1.0"
 jaxb = "4.0.9"
-sykepengerGradlePlugins = "20261209.1504"
+sykepengerGradlePlugins = "20261213.1315"
 tbd-libs = "20261210.0930"
 # minimal-soap-client finnes ikke lenger
 tbd-libs-minimal-soap-client = "20260917.1302"
@@ -44,5 +44,5 @@ logback = [
 ]
 
 [plugins]
-sykepenger-deployable = { id = "no.nav.sykepenger.deployable", version.ref = "sykepengerGradlePlugins" }
-sykepenger-root = { id = "no.nav.sykepenger.root", version.ref = "sykepengerGradlePlugins" }
+sykepenger-deployable = { id = "no.nav.sykepenger.gradle-plugins.deployable", version.ref = "sykepengerGradlePlugins" }
+sykepenger-root = { id = "no.nav.sykepenger.gradle-plugins.root", version.ref = "sykepengerGradlePlugins" }

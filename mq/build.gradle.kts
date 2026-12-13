@@ -34,7 +34,7 @@ dependencies {
     testImplementation(platform("org.jolokia:jolokia-bom:2.6.5")) // CVE-2026-84218
     testImplementation(platform("org.apache.logging.log4j:log4j-bom:2.26.1")) // CVE-2026-49844
     constraints {
-        testImplementation("org.apache.zookeeper:zookeeper:3.9.7") { because("CVE-2025-58457, CVE-2026-24281, CVE-2026-24308") }
-        testImplementation("org.apache.zookeeper:zookeeper-jute:3.9.7") { because("Samme versjon som zookeeper") }
+        testImplementation("org.apache.zookeeper:zookeeper:3.10.0") { because("CVE-2025-58457, CVE-2026-24281, CVE-2026-24308") }
+        testImplementation("org.apache.zookeeper:zookeeper-jute:3.10.0") { because("Samme versjon som zookeeper") }
     }
 }

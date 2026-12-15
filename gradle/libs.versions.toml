@@ -2,7 +2,7 @@
 flyway = "13.13.0"
 ibmMq = "10.0.1.0"
 jaxb = "4.0.9"
-sykepengerGradlePlugins = "20261213.1900"
+sykepengerGradlePlugins = "20261214.0829"
 tbd-libs = "20261213.0952"
 # minimal-soap-client finnes ikke lenger
 tbd-libs-minimal-soap-client = "20260917.1302"
@@ -14,7 +14,7 @@ hikaricp = "com.zaxxer:HikariCP:7.1.0"
 ibm-mq-allclient = { module = "com.ibm.mq:com.ibm.mq.allclient", version.ref = "ibmMq" }
 jackson-dataformat-xml = { module = "tools.jackson.dataformat:jackson-dataformat-xml" }
 jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
-jakarta-xml-bind-api = "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5"
+jakarta-xml-bind-api = "jakarta.xml.bind:jakarta.xml.bind-api:4.0.6"
 jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version.ref = "jaxb" }
 kotliquery = "com.github.seratch:kotliquery:1.9.1"
 ktor-server-auth = { module = "io.ktor:ktor-server-auth" }

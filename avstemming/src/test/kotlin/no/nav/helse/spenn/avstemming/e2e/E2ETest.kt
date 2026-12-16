@@ -158,6 +158,25 @@ class E2ETest {
         assertFalse(database.avstemt(avstemmingsnøkkel2))
     }
 
+    @Test
+    fun `avstemmer ikke på nytt når kvitteringen kommer etter avstemmingen`() {
+        val avstemmingsnøkkel = 1024L
+        val fagsystemId = "asdfg"
+        val fødselsnummer = "fnr"
+        val opprettet = LocalDateTime.now()
+        val oppdragutbetaling = oppdragutbetaling(avstemmingsnøkkel, UUID.randomUUID(), fagsystemId, "SPREF", fødselsnummer, "mottaker", 5000, opprettet)
+        testRapid.sendTestMessage(oppdragutbetaling)
+        testRapid.sendTestMessage(oppdragutbetaling.medKvittering("OVERFØRT"))
+        testRapid.sendTestMessage(utførAvstemming(opprettet.toLocalDate()))
+        assertEquals(1, testRapid.inspektør.size)
+
+        testRapid.sendTestMessage(transaksjonStatus(avstemmingsnøkkel, fødselsnummer, fagsystemId, "00", "AKSEPTERT", null, null, "xml"))
+        testRapid.sendTestMessage(utførAvstemming(opprettet.toLocalDate().plusDays(1)))
+
+        assertEquals(1, testRapid.inspektør.size)
+        assertEquals(Oppdragstatus.AKSEPTERT, database.status(avstemmingsnøkkel))
+    }
+
     @Language("JSON")
     private fun utførAvstemming(dagen: LocalDate) =
         """

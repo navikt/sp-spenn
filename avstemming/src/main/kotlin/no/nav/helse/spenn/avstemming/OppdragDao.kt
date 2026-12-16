@@ -87,7 +87,7 @@ internal class OppdragDao(
     ) = sessionOf(dataSource()).use { session ->
         @Language("PostgreSQL")
         val query =
-            "UPDATE oppdrag SET endret=now(),status=CAST(? AS oppdragstatus),alvorlighetsgrad=?,kodemelding=?,beskrivendemelding=?,oppdragkvittering=?,avstemt=false WHERE avstemmingsnokkel=?;"
+            "UPDATE oppdrag SET endret=now(),status=CAST(? AS oppdragstatus),alvorlighetsgrad=?,kodemelding=?,beskrivendemelding=?,oppdragkvittering=? WHERE avstemmingsnokkel=?;"
         session.run(queryOf(query, oppdragstatus.name, alvorlighetsgrad, kodemelding, beskrivendemelding, oppdragkvittering, avstemmingsnøkkel).asUpdate) == 1
     }
 

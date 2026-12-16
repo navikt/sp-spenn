@@ -1,9 +1,7 @@
 package no.nav.helse.spenn.avstemming
 
-import com.github.navikt.tbd_libs.test_support.TestDataSource
 import kotliquery.queryOf
 import kotliquery.sessionOf
-import no.nav.helse.spenn.avstemming.e2e.databaseContainer
 import org.junit.jupiter.api.*
 import org.junit.jupiter.api.Assertions.assertEquals
 import java.time.LocalDateTime
@@ -19,19 +17,11 @@ internal class AvstemmingDaoTest {
         private const val ANTALL_AVSTEMTE_OPPDRAG = 1
     }
 
-    private lateinit var dataSource: TestDataSource
-    private lateinit var avstemmingDao: AvstemmingDao
+    private val avstemmingDao = AvstemmingDao { TestDatabase.dataSource }
 
     @BeforeEach
     fun setup() {
-        dataSource = databaseContainer.nyTilkobling()
-        avstemmingDao = AvstemmingDao { dataSource.ds }
-    }
-
-    @AfterEach
-    fun teardown() {
-        // gi tilbake tilkoblingen
-        databaseContainer.droppTilkobling(dataSource)
+        TestDatabase.tøm()
     }
 
     @Test
@@ -52,7 +42,7 @@ internal class AvstemmingDaoTest {
     }
 
     private fun finnAvstemming() =
-        sessionOf(dataSource.ds).use { session ->
+        sessionOf(TestDatabase.dataSource).use { session ->
             session.run(
                 queryOf("SELECT * FROM avstemming LIMIT 1")
                     .map {

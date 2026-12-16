@@ -2,6 +2,7 @@
 flyway = "13.13.0"
 ibmMq = "10.0.1.0"
 jaxb = "4.0.9"
+sp-libs = "20261213.1335"
 sykepengerGradlePlugins = "20261214.0829"
 tbd-libs = "20261213.0952"
 # minimal-soap-client finnes ikke lenger
@@ -24,6 +25,7 @@ logback-classic = "ch.qos.logback:logback-classic:1.6.8"
 logback-logstash-encoder = "net.logstash.logback:logstash-logback-encoder:9.0"
 postgresql = "org.postgresql:postgresql:42.7.15"
 rapids-and-rivers = "com.github.navikt:rapids-and-rivers:2026120808331796715208"
+sp-libs-postgres = { module = "no.nav.sykepenger.libs:sp-libs-postgres", version.ref = "sp-libs" }
 tbd-libs-azure = { module = "com.github.navikt.tbd-libs:azure-token-client-default", version.ref = "tbd-libs" }
 tbd-libs-minimal-soap-client = { module = "com.github.navikt.tbd-libs:minimal-soap-client", version.ref = "tbd-libs-minimal-soap-client" }
 tbd-libs-naisful-app = { module = "com.github.navikt.tbd-libs:naisful-app", version.ref = "tbd-libs" }

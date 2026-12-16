@@ -24,6 +24,6 @@ dependencies {
     implementation(libs.jaxb.runtime)
 
     testImplementation(libs.tbd.libs.rapids.and.rivers.test)
-    testImplementation(libs.tbd.libs.postgres.testdatabaser)
+    testImplementation(testFixtures(libs.sp.libs.postgres))
     testImplementation(libs.mockk)
 }

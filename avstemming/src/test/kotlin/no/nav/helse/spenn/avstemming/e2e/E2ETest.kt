@@ -7,19 +7,16 @@ import com.github.navikt.tbd_libs.rapids_and_rivers_api.MessageMetadata
 import com.github.navikt.tbd_libs.rapids_and_rivers_api.OutgoingMessage
 import com.github.navikt.tbd_libs.rapids_and_rivers_api.RapidsConnection
 import com.github.navikt.tbd_libs.rapids_and_rivers_api.SentMessage
-import com.github.navikt.tbd_libs.test_support.CleanupStrategy
-import com.github.navikt.tbd_libs.test_support.DatabaseContainers
-import com.github.navikt.tbd_libs.test_support.TestDataSource
 import io.micrometer.core.instrument.MeterRegistry
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry
 import kotliquery.queryOf
 import kotliquery.sessionOf
 import no.nav.helse.spenn.avstemming.Database
 import no.nav.helse.spenn.avstemming.Oppdragstatus
+import no.nav.helse.spenn.avstemming.TestDatabase
 import no.nav.helse.spenn.avstemming.UtKø
 import no.nav.helse.spenn.avstemming.rapidApp
 import org.intellij.lang.annotations.Language
-import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -31,8 +28,6 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.*
 
-val databaseContainer = DatabaseContainers.container("spenn-avstemming", CleanupStrategy.tables("avstemming,oppdrag"))
-
 class E2ETest {
     private val mapper = jacksonObjectMapper()
     private val mqmeldinger = mutableListOf<String>()
@@ -43,27 +38,14 @@ class E2ETest {
             }
         }
 
-    private lateinit var dataSource: TestDataSource
-    private lateinit var database: TestDatabase
+    private val database = AppDatabase()
     private lateinit var testRapid: RepublishableTestRapid
 
     @BeforeEach
     fun setup() {
+        TestDatabase.tøm()
         testRapid = RepublishableTestRapid()
-        dataSource = databaseContainer.nyTilkobling()
-        database = TestDatabase(dataSource)
         rapidApp(testRapid, database, utkø)
-    }
-
-    @AfterEach
-    fun teardown() {
-        // gi tilbake tilkoblingen
-        databaseContainer.droppTilkobling(dataSource)
-    }
-
-    @AfterEach
-    fun after() {
-        mqmeldinger.clear()
     }
 
     @Test
@@ -249,25 +231,25 @@ class E2ETest {
         }
     """
 
-    private class TestDatabase(
-        private val dataSource: TestDataSource,
-    ) : Database {
-        override fun getDataSource() = dataSource.ds
+    private class AppDatabase : Database {
+        private val dataSource = TestDatabase.dataSource
+
+        override fun getDataSource() = dataSource
 
         override fun migrate() {}
 
         fun antallOppdrag() =
-            sessionOf(dataSource.ds).use {
+            sessionOf(dataSource).use {
                 it.run(queryOf("SELECT COUNT(1) FROM oppdrag").map { it.int(1) }.asSingle)
             } ?: 0
 
         fun status(avstemmingsnøkkel: Long) =
-            sessionOf(dataSource.ds).use {
+            sessionOf(dataSource).use {
                 it.run(queryOf("SELECT status FROM oppdrag WHERE avstemmingsnokkel=?", avstemmingsnøkkel).map { it.stringOrNull("status")?.let { Oppdragstatus.valueOf(it) } }.asSingle)
             }
 
         fun avstemt(avstemmingsnøkkel: Long) =
-            sessionOf(dataSource.ds).use {
+            sessionOf(dataSource).use {
                 it.run(queryOf("SELECT avstemt FROM oppdrag WHERE avstemmingsnokkel=?", avstemmingsnøkkel).map { it.boolean(1) }.asSingle)
             } ?: fail { "forventer å finne oppdrag" }
     }

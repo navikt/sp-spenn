@@ -13,12 +13,15 @@ fun main() {
 private fun rapidApp(env: Map<String, String>) {
     val rapid: RapidsConnection = RapidApplication.create(env)
     val dataSourceBuilder = DataSourceBuilder(env)
-    mqConnection(env, env.getValue("SERVICEUSER_NAME"), env.getValue("SERVICEUSER_PASSWORD")).use { jmsConnection ->
-        jmsConnection.start()
-        val avstemmingkø = JmsUtSesjon(jmsConnection, env.getValue("AVSTEMMING_QUEUE_SEND"))
-        rapidApp(rapid, dataSourceBuilder, avstemmingkø)
-        rapid.start()
-    }
+    val avstemmingkø =
+        JmsUtKø(
+            connectionFactory = mqConnectionFactory(env),
+            brukernavn = env.getValue("SERVICEUSER_NAME"),
+            passord = env.getValue("SERVICEUSER_PASSWORD"),
+            sendQueue = env.getValue("AVSTEMMING_QUEUE_SEND"),
+        )
+    rapidApp(rapid, dataSourceBuilder, avstemmingkø)
+    rapid.start()
 }
 
 fun rapidApp(
@@ -46,16 +49,12 @@ fun rapidApp(
         }
 }
 
-private fun mqConnection(
-    env: Map<String, String>,
-    mqUserName: String,
-    mqPassword: String,
-) = MQConnectionFactory()
-    .apply {
+private fun mqConnectionFactory(env: Map<String, String>) =
+    MQConnectionFactory().apply {
         hostName = env.getValue("MQ_HOSTNAME")
         port = env.getValue("MQ_PORT").toInt()
         channel = env.getValue("MQ_CHANNEL")
         queueManager = env.getValue("MQ_QUEUE_MANAGER")
         transportType = WMQConstants.WMQ_CM_CLIENT
         setBooleanProperty(JmsConstants.USER_AUTHENTICATION_MQCSP, true)
-    }.createConnection(mqUserName, mqPassword)
+    }

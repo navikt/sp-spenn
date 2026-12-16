@@ -2,14 +2,25 @@ package no.nav.helse.spenn.oppdrag
 
 import org.slf4j.LoggerFactory
 import javax.jms.Connection
+import javax.jms.ExceptionListener
 import javax.jms.Session
 
 class Jms(
     private val connection: Connection,
     private val sendQueue: String,
     private val replyTo: String? = null,
+    private val tilkoblingBrutt: () -> Unit = {},
 ) : Kø {
     private val log = LoggerFactory.getLogger(Kvitteringer::class.java)
+
+    init {
+        // Uten en ExceptionListener slutter mottaket av kvitteringer stille når tilkoblingen brytes.
+        connection.exceptionListener =
+            ExceptionListener { err ->
+                log.error("MQ-tilkoblingen er brutt: ${err.message}", err)
+                tilkoblingBrutt()
+            }
+    }
 
     // TODO: Sesjonsbegrepet blir brukt likt som originalen. Vurder en sesjon per inkommende pakke (i praksis en per send)
     override fun sendSession() = JmsUtSesjon(connection, sendQueue, replyTo)

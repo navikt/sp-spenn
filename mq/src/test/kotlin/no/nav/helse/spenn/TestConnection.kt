@@ -13,6 +13,14 @@ internal class TestConnection private constructor(
 
     constructor() : this(mockk())
 
+    private var exceptionListener: ExceptionListener? = null
+
+    override fun getExceptionListener() = exceptionListener
+
+    override fun setExceptionListener(listener: ExceptionListener?) {
+        exceptionListener = listener
+    }
+
     fun sendMessage(message: String) {
         consumer?.sendMessage(TestTextMessage(message))
     }

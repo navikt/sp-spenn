@@ -22,8 +22,8 @@ private fun rapidApp(env: Map<String, String>) {
     val tilOppdragQueue = env.getValue("OPPDRAG_QUEUE_SEND")
     val svarFraOppdragQueue = env.getValue("OPPDRAG_QUEUE_MOTTAK")
 
-    val jms = Jms(jmsConnection, tilOppdragQueue, svarFraOppdragQueue)
     val rapid: RapidsConnection = RapidApplication.create(env)
+    val jms = Jms(jmsConnection, tilOppdragQueue, svarFraOppdragQueue, tilkoblingBrutt = rapid::stop)
     rapidApp(rapid, jms)
     rapid.start()
 }

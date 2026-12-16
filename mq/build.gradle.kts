@@ -10,6 +10,7 @@ dependencies {
     api(libs.jackson.dataformat.xml)
 
     implementation(libs.rapids.and.rivers)
+    implementation(libs.sp.libs.logging)
 
     implementation(libs.ibm.mq.allclient) {
         exclude("com.fasterxml.jackson.core", "jackson-core")

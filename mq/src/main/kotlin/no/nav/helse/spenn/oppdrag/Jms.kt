@@ -17,7 +17,7 @@ class Jms(
         // Uten en ExceptionListener slutter mottaket av kvitteringer stille når tilkoblingen brytes.
         connection.exceptionListener =
             ExceptionListener { err ->
-                log.error("MQ-tilkoblingen er brutt: ${err.message}", err)
+                log.error("MQ-tilkoblingen er brutt", err)
                 tilkoblingBrutt()
             }
     }

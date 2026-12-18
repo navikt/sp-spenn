@@ -1,7 +1,7 @@
 [versions]
-flyway = "13.13.0"
+flyway = "13.14.0"
 ibmMq = "10.0.1.0"
-jaxb = "4.0.9"
+jaxb = "4.0.10"
 sp-libs = "20261213.1335"
 sykepengerGradlePlugins = "20261214.0829"
 tbd-libs = "20261213.0952"
